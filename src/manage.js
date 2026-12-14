@@ -200,7 +200,7 @@ async function trashDialog(){
 }
 function trashAction(i,remove){
  const {f,r,id}=lost[i];
- modal(remove?'永久删除这篇论文？':'恢复论文',`<p class="filePath">${esc(r.name||f.name)}</p>${remove?'<div class="alert">删除后无法通过 BibblePaper 恢复。仅删除回收站里的这一份。</div>':'<label class="field">恢复到<select id="restoreTo">'+projectOptions(r.project)+'</select></label>'}<div class="actions">${btn('close','取消')}<button class="btn ${remove?'danger':'primary'}" id="binGo">${remove?'确认永久删除':'确认恢复'}</button></div>`,{sub:true});
+ modal(remove?'永久删除这篇论文？':'恢复论文',`<p class="filePath">${esc(r.name||f.name)}</p>${remove?'<div class="alert">删除后无法通过 BubblePaper 恢复。仅删除回收站里的这一份。</div>':'<label class="field">恢复到<select id="restoreTo">'+projectOptions(r.project)+'</select></label>'}<div class="actions">${btn('close','取消')}<button class="btn ${remove?'danger':'primary'}" id="binGo">${remove?'确认永久删除':'确认恢复'}</button></div>`,{sub:true});
  $('#binGo').onclick=()=>guard(()=>transaction(async()=>{
   const {dir}=await verified(f);
   if(remove)await dir.removeEntry(f.name);

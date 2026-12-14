@@ -178,7 +178,7 @@ async function probePortable(button){
   const c=document.createElement('canvas');c.width=1024;c.height=736;
   const g=c.getContext('2d'),number=String(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000);
   g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.fillStyle='#111';
-  g.font='24px Arial';g.fillText('BibblePaper    /    OCR Test',72,74);
+  g.font='24px Arial';g.fillText('BubblePaper    /    OCR Test',72,74);
   g.font='bold 54px Arial';g.fillText('Network Study '+number,72,210);
   g.font='25px Arial';g.fillText('Alex Li',72,295);
   g.fillText('Journal of Complex Networks',72,347);g.fillText('Published 23 October 2024',72,393);

@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     p = browser.new_page()
     p.goto(page_path.as_uri())
     p.wait_for_selector(".bubble")
-    expect(p.locator("#brand")).to_have_text("BibblePaper")
+    expect(p.locator("#brand")).to_have_text("BubblePaper")
     assert p.evaluate('typeof showDirectoryPicker==="function"')
     server = serve(page_path, 0)
     Thread(target=server.serve_forever, daemon=True).start()

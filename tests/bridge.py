@@ -8,7 +8,7 @@ try:
  url=host.stdout.readline().strip()
  assert urllib.request.urlopen(url+'model-state').headers['X-Model']=='missing'
  assert 'X-OCR-Key' not in urllib.request.urlopen(url+'model-start').headers
- assert urllib.request.urlopen(url).read()==(b/'BibblePaper.html').read_bytes()
+ assert urllib.request.urlopen(url).read()==(b/'BubblePaper.html').read_bytes()
  try: urllib.request.urlopen(url+'invalid');raise AssertionError()
  except urllib.error.HTTPError as e:assert e.code==404
  with sync_playwright() as pw:

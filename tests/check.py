@@ -7,7 +7,7 @@ def browser(pw):
 def goto(p,url=None):
  p.on('pageerror',lambda e: print("PAGEERROR",e))
  p.on('console',lambda m:print(m.type,m.text[:200]) if m.type in ['error','warning'] else None)
- p.goto(url or (b/'BibblePaper.html').as_uri());p.wait_for_timeout(800)
+ p.goto(url or (b/'BubblePaper.html').as_uri());p.wait_for_timeout(800)
 if __name__=='__main__':
  with sync_playwright() as pw:
   br=browser(pw)
