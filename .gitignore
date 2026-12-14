@@ -1,0 +1,7 @@
+build/
+dist/
+node_modules/
+__pycache__/
+.DS_Store
+*.pdf
+.PaperDrop-Trash/

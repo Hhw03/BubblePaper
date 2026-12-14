@@ -1,0 +1,35 @@
+name: Desktop web release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to verify
+        default: v1.3.3
+        required: true
+permissions:
+  contents: read
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright reportlab
+      - name: Download web release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          gh release download "$TAG" -p '*-Web.zip' -D release
+          python -c "import pathlib,zipfile; p=next(pathlib.Path('release').glob('*-Web.zip')); (p.parent/'PaperDrop.html').write_bytes(zipfile.ZipFile(p).read('PaperDrop.html'))"
+      - run: python tests/web_release.py release/PaperDrop.html
