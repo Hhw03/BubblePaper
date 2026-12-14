@@ -1,4 +1,4 @@
-"""Cross-build PaperDrop from an x86_64 GNU/Linux system using GCC and GNU binutils."""
+"""Cross-build BibblePaper from an x86_64 GNU/Linux system using GCC and GNU binutils."""
 from pathlib import Path
 import re,struct as st,subprocess as sp
 def run(s):
@@ -68,7 +68,7 @@ P('build/res.bin').write_bytes(rs)
 P('build/assets.s').write_text('''.section .rdata,"a"
 .global htmlStart, htmlEnd, iconStart, iconEnd
 htmlStart:
-.incbin "build/PaperDrop.html"
+.incbin "build/BibblePaper.html"
 htmlEnd:
 .balign 4
 iconStart:
@@ -79,8 +79,8 @@ iconEnd:
 ''')
 run('as build/assets.s -o build/assets.o')
 convert('assets')
-run('ld -mi386pep -e entry --subsystem windows --stack 4194304,65536 --no-insert-timestamp -s build/app.obj build/assets.obj build/app.def -o build/PaperDrop.exe')
-exe=P('build/PaperDrop.exe')
+run('ld -mi386pep -e entry --subsystem windows --stack 4194304,65536 --no-insert-timestamp -s build/app.obj build/assets.obj build/app.def -o build/BibblePaper.exe')
+exe=P('build/BibblePaper.exe')
 buf=bytearray(exe.read_bytes());pe=st.unpack_from('<I',buf,60)[0];opt=pe+24
 for i in range(st.unpack_from('<H',buf,pe+6)[0]):
  k=opt+st.unpack_from('<H',buf,pe+20)[0]+40*i

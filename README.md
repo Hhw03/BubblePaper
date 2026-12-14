@@ -1,17 +1,19 @@
-# PaperDrop
+# BibblePaper
 
 把 PDF 拖进来，核对标题和署名，选一个课题。归档后的论文就在你自己的文件夹里，随时可以用 Finder 或资源管理器打开。
 
-**[下载 Windows 版](https://github.com/Hhw03/PaperDrop/releases/download/v1.3.3/PaperDrop-1.3.3.exe)**　·　**[下载 macOS / Windows 离线网页版](https://github.com/Hhw03/PaperDrop/releases/download/v1.3.3/PaperDrop-1.3.3-Web.zip)**　·　[版本说明与校验值](https://github.com/Hhw03/PaperDrop/releases/tag/v1.3.3)
+**[下载 Windows 版](https://github.com/Hhw03/BibblePaper/releases/download/v1.3.4/BibblePaper-1.3.4.exe)**　·　**[下载 macOS / Windows 离线网页版](https://github.com/Hhw03/BibblePaper/releases/download/v1.3.4/BibblePaper-1.3.4-Web.zip)**　·　[版本说明与校验值](https://github.com/Hhw03/BibblePaper/releases/tag/v1.3.4)
 
 ![在课题总览中悬停气泡、切换论文篇数，打开课题并按作者搜索](docs/overview.gif)
+
+BibblePaper 原名 PaperDrop。从旧版升级时，请先退出托盘助手，把新版 EXE 放回原安装目录。新版沿用原有设置、索引、回收站和小米模型。直接打开 HTML 的老用户，可用新版页面替换原位置的 `PaperDrop.html`，保持原文件路径和浏览器配置。
 
 ## 用自己的文件夹开始
 
 | 平台 | 打开方式 | 本地功能 |
 | --- | --- | --- |
-| Windows x64 | 双击 `PaperDrop-1.3.3.exe`，使用已安装的 Edge 或 Chrome | 文件夹管理、内置中英文 OCR、桌面悬浮球、指定 PDF 阅读器 |
-| macOS / Windows | 解压网页版，用桌面 Chrome 或 Edge 打开 `PaperDrop.html` | 文件夹管理、PDF 预览、署名核对、内置中英文 OCR |
+| Windows x64 | 双击 `BibblePaper-1.3.4.exe`，使用已安装的 Edge 或 Chrome | 文件夹管理、内置中英文 OCR、桌面悬浮球、指定 PDF 阅读器 |
+| macOS / Windows | 解压网页版，用桌面 Chrome 或 Edge 打开 `BibblePaper.html` | 文件夹管理、PDF 预览、署名核对、内置中英文 OCR |
 
 点击 **选择目录**，授权读写自己的论文根目录。每个一级子文件夹就是一个课题，里面的 PDF 会显示在论文列表中。网页和识别资源都包含在下载包里，断网也可以打开。保留同一浏览器配置和网页版文件位置，方便下次继续使用已授权的目录和本机索引。
 
@@ -59,6 +61,6 @@ npm run build:web
 node tests/byline_layout.cjs
 ```
 
-浏览器入口为 `build/PaperDrop.html`。Windows x64 原生构建需要 Python 3 和 MinGW-w64 的 `gcc`、`windres`；将两者加入 PATH 后运行 `python src/build_windows.py`。Linux x86-64 交叉构建入口为 `python3 src/build.py`。
+浏览器入口为 `build/BibblePaper.html`。Windows x64 原生构建需要 Python 3 和 MinGW-w64 的 `gcc`、`windres`；将两者加入 PATH 后运行 `python src/build_windows.py`。Linux x86-64 交叉构建入口为 `python3 src/build.py`。
 
 动图使用专门生成的示例 PDF 和临时文件夹。第三方组件的许可说明见 [NOTICE.txt](NOTICE.txt)。

@@ -3,8 +3,8 @@ from pathlib import Path
 import struct as S
 from hashlib import sha256
 b=Path('build')
-e=(b/'PaperDrop.exe').read_bytes()
-ui=(b/'PaperDrop.html').read_bytes()
+e=(b/'BibblePaper.exe').read_bytes()
+ui=(b/'BibblePaper.html').read_bytes()
 icon=(b/'icon.png').read_bytes()
 word=lambda buf,off:S.unpack_from('<H',buf,off)[0]
 dword=lambda buf,off:S.unpack_from('<I',buf,off)[0]

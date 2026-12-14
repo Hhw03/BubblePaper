@@ -16,4 +16,4 @@ let icons={};for(let n of 'Copy ClipboardCheck Folder FolderOpen FolderPlus Pict
 }
 let fields={OCRPACK:JSON.stringify(ocrpack),OCR:reader('ocr.js'),CSS:reader('style.css'),ICONS:JSON.stringify(icons),ASSETS:JSON.stringify(assets),PDF:JSON.stringify(base64(path.join(pdf,'legacy/build/pdf.min.mjs'))),WORKER:JSON.stringify(base64(path.join(pdf,'legacy/build/pdf.worker.min.mjs'))),CORE:reader('core.js'),STORAGE:reader('storage.js'),UI:[reader('smart.js'),reader('manage.js'),reader('evidence.js'),reader('app.js')].join('\n'),LOGO:base64('src/logo.svg')};
 let html=reader('base.html').replace(/@@([A-Z]+)/g,(_,n)=>fields[n]);
-fs.writeFileSync('build/PaperDrop.html',html+'\n<!--\n'+license.join('\n').replace(/--/g,'- -')+'\n-->\n')
+fs.writeFileSync('build/BibblePaper.html',html+'\n<!--\n'+license.join('\n').replace(/--/g,'- -')+'\n-->\n')

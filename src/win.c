@@ -1,4 +1,4 @@
-// PaperDrop Win64 host. Only dropped PDFs and the embedded UI are served.
+// BibblePaper Win64 host. Only dropped PDFs and the embedded UI are served.
 // No generic filesystem endpoint. Data never leaves the loopback interface.
 typedef unsigned char byte;
 typedef unsigned short W;
@@ -375,7 +375,7 @@ static H located;static int launched;
 static int match(H w,L unused){
  if(w==hwnd||!IsWindowVisible(w))return 1;
  W title[220];if(GetWindowTextW(w,title,220)<9)return 1;
- const W *s=L"PaperDrop · 桌面课题库";int i=0;
+ const W *s=L"BibblePaper · 桌面课题库";int i=0;
  while(s[i]&&s[i]==title[i])i++;
  if(!s[i]){located=w;return 0;}return 1;
 }
@@ -399,7 +399,7 @@ static void toggle(int enabled){
 }
 static void menu(void){
  Point p;GetCursorPos(&p);H m=CreatePopupMenu();
- AppendMenuW(m,0,1,L"打开 PaperDrop");AppendMenuW(m,0,2,shown?L"隐藏悬浮球":L"显示悬浮球");
+ AppendMenuW(m,0,1,L"打开 BibblePaper");AppendMenuW(m,0,2,shown?L"隐藏悬浮球":L"显示悬浮球");
  AppendMenuW(m,0x800,0,0);AppendMenuW(m,0,3,L"退出桌面助手");
  SetForegroundWindow(hwnd);int k=TrackPopupMenu(m,0x182,p.x,p.y,0,hwnd,0);DestroyMenu(m);
  if(k==1)openUI();
@@ -416,7 +416,7 @@ static void dropped(H drop){
   back++;good++;
  }
  DragFinish(drop);if(good)openUI();
- if(good<n)MessageBoxW(hwnd,L"部分文件未加入队列。请使用本地 PDF，每批最多 256 篇。",L"PaperDrop",0x40);
+ if(good<n)MessageBoxW(hwnd,L"部分文件未加入队列。请使用本地 PDF，每批最多 256 篇。",L"BibblePaper",0x40);
 }
 static Point first;static Rect initial;static int down,moved;
 static L proc(H w,U msg,Q a,L b){
@@ -435,12 +435,12 @@ static L proc(H w,U msg,Q a,L b){
   case 0x8100:if(b==0x205)menu();if(b==0x202)openUI();return 0;
   case 0x8101:openUI();return 0;
   case 0x8102:toggle((int)a);return 0;
-  case 0x8103:MessageBoxW(w,L"有文件不可读或超过 180 MB，原文件已保留。",L"PaperDrop",0x40);return 0;
+  case 0x8103:MessageBoxW(w,L"有文件不可读或超过 180 MB，原文件已保留。",L"BibblePaper",0x40);return 0;
   case 0x10:Shell_NotifyIconW(2,&tray);ExitProcess(0);return 0;
  }
  return DefWindowProcW(w,msg,a,b);
 }
-static void fail(void){MessageBoxW(0,L"桌面助手启动失败。请检查 47861 端口，或用 Edge 打开独立网页版本。",L"PaperDrop",0x10);ExitProcess(1);}
+static void fail(void){MessageBoxW(0,L"桌面助手启动失败。请检查 47861 端口，或用 Edge 打开独立网页版本。",L"BibblePaper",0x10);ExitProcess(1);}
 void entry(void){
  SetProcessDPIAware();
  H prev=FindWindowW(appClass,0);if(prev){PostMessageW(prev,0x8101,0,0);ExitProcess(0);}
@@ -459,11 +459,11 @@ void entry(void){
  wc.proc=proc;wc.instance=instance;wc.icon=ballIcon;wc.cls=appClass;wc.cursor=LoadCursorW(0,(W*)32649);
  if(!RegisterClassW(&wc))fail();
  Rect area;SystemParametersInfoW(0x30,0,&area,0);
- hwnd=CreateWindowExW(0x88,appClass,L"PaperDrop",0x80000000,area.r-sz-18,area.t+(area.b-area.t)*2/3,sz,sz,0,0,instance,0);
+ hwnd=CreateWindowExW(0x88,appClass,L"BibblePaper",0x80000000,area.r-sz-18,area.t+(area.b-area.t)*2/3,sz,sz,0,0,instance,0);
  if(!hwnd)fail();
  SetWindowRgn(hwnd,CreateEllipticRgn(0,0,sz+1,sz+1),1);DragAcceptFiles(hwnd,1);
  tray.size=sizeof(tray);tray.hwnd=hwnd;tray.id=1;tray.flags=7;tray.callback=0x8100;tray.icon=ballIcon;
- lstrcpyW(tray.tip,L"PaperDrop · 拖入 PDF，右击查看更多选项");Shell_NotifyIconW(0,&tray);
+ lstrcpyW(tray.tip,L"BibblePaper · 拖入 PDF，右击查看更多选项");Shell_NotifyIconW(0,&tray);
  H worker=CreateThread(0,0,server,0,0,0);if(!worker)fail();CloseHandle(worker);
  toggle(1);openUI();
  Q msg[10];while(GetMessageW(msg,0,0,0)>0){TranslateMessage(msg);DispatchMessageW(msg);}

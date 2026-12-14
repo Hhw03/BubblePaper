@@ -18,7 +18,7 @@ def pdf(name,title,journal='',date='',doi='',scan=False,tag=''):
  for i,t in enumerate(['How does the structure of a network inform predictions of future links? Here we study','the role of time ordering in networks. This document is a test fixture for offline PDF','extraction and local filing. No experimental result is reported.']):
   line(323+i*15,t,11)
  line(403,'1   Introduction',13,True)
- line(430,'This is an example page generated for the PaperDrop test suite. '+tag,10)
+ line(430,'This is an example page generated for the BibblePaper test suite. '+tag,10)
  if scan:
   pix=p.get_pixmap();d=fitz.open();p=d.new_page();p.insert_image(p.rect,pixmap=pix)
  d.save(str(b/name))
@@ -33,7 +33,7 @@ def make():
 def serve():
  s=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(b)))
  threading.Thread(target=s.serve_forever,daemon=True).start()
- return 'http://127.0.0.1:'+str(s.server_port)+'/PaperDrop.html'
+ return 'http://127.0.0.1:'+str(s.server_port)+'/BibblePaper.html'
 if __name__=='__main__':
  make()
  with sync_playwright() as pw:

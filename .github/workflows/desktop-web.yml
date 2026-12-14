@@ -6,7 +6,7 @@ on:
     inputs:
       tag:
         description: Release tag to verify
-        default: v1.3.3
+        default: v1.3.4
         required: true
 permissions:
   contents: read
@@ -31,5 +31,5 @@ jobs:
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
           gh release download "$TAG" -p '*-Web.zip' -D release
-          python -c "import pathlib,zipfile; p=next(pathlib.Path('release').glob('*-Web.zip')); (p.parent/'PaperDrop.html').write_bytes(zipfile.ZipFile(p).read('PaperDrop.html'))"
-      - run: python tests/web_release.py release/PaperDrop.html
+          python -c "import pathlib,zipfile; p=next(pathlib.Path('release').glob('*-Web.zip')); (p.parent/'BibblePaper.html').write_bytes(zipfile.ZipFile(p).read('BibblePaper.html'))"
+      - run: python tests/web_release.py release/BibblePaper.html

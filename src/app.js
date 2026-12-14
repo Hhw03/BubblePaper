@@ -122,7 +122,7 @@ function render(){
 }
 function homePage(){focusTopic='';query='';fullList=false;issueOnly=false;$('#search').value='';render();window.scrollTo(0,0)}
 function showSettings(){
- modal('偏好设置 · PaperDrop 1.3.3',`<div class="field">论文根目录</div><div class="flex between"><b class="cut">${esc(root?.name||'尚未连接')}</b>${btn('change','更换目录','FolderOpen','link')}</div>
+ modal('偏好设置 · BibblePaper 1.3.4',`<div class="field">论文根目录</div><div class="flex between"><b class="cut">${esc(root?.name||'尚未连接')}</b>${btn('change','更换目录','FolderOpen','link')}</div>
  ${native?`<label class="field">打开已归档 PDF 的方式<select id="viewer"><option value="browser">在浏览器中打开</option><option value="system">Windows 默认 PDF 阅读器</option><option value="reader">指定桌面阅读器</option></select></label><div class="flex between"><span id="readerName" class="sub">${esc(viewerLabel||'首次使用需选定阅读器')}</span>${btn('readerPick','选择应用程序','BookOpen','link')}</div>`:'<p class="sub">独立网页使用浏览器打开 PDF。桌面版可选本地阅读器。</p>'}
  <label class="field">文件名格式<input id="format" value="${esc(settings.format)}"></label>
  <div class="sub" style="margin:8px 0">可用字段为 {year}、{date}、{journal}、{author}、{title}。用「 - 」连接，空字段自动略过。</div>
@@ -131,7 +131,7 @@ function showSettings(){
  <label class="flex"><input type="checkbox" id="embedded" ${settings.builtin?'checked':''}>扫描件自动使用内置 OCR</label>
  <div class="sub">Tesseract 支持英文和简体中文，首次使用无需联网。</div>
  <div class="ocr-xiaomi"><b>小米 OCR</b><span>${portableReady?'便携模型文件已找到':'选配'}</span></div>
- ${portableReady?'<label class="flex"><input type="checkbox" id="localai" '+(!settings.disablePortable?'checked':'')+'>优先使用同目录的小米模型</label><div class="row">'+btn('probe','测试小米 OCR','ScanText','link')+'<span class="sub" id="probeResult" role="status">使用测试图，不读取你的论文。</span></div>' :'<div class="sub">未检测到便携模型。Windows 版请将原有的 engine 和 models 文件夹与 PaperDrop.exe 放在同一目录。</div>'}
+ ${portableReady?'<label class="flex"><input type="checkbox" id="localai" '+(!settings.disablePortable?'checked':'')+'>优先使用同目录的小米模型</label><div class="row">'+btn('probe','测试小米 OCR','ScanText','link')+'<span class="sub" id="probeResult" role="status">使用测试图，不读取你的论文。</span></div>' :'<div class="sub">未检测到便携模型。Windows 版请将原有的 engine 和 models 文件夹与 BibblePaper.exe 放在同一目录。</div>'}
  <label class="flex"><input type="checkbox" id="ocr" ${settings.ocr?'checked':''}>使用另装的 Ollama 补全信息</label>
  <div class="sub">如启用便携版，优先使用便携模型。只在本机处理候选页面。</div></div>
  <details><summary>配置小米 OCR 的 Ollama 版本</summary><p>安装 Ollama 后，联网下载一次模型，之后保持本地服务开启，可断网使用。</p><code>ollama pull ${model}</code><br>${btn('check','检查本机模型','ScanText','link')}<small id="checked"></small><p>也可以在本机 Ollama 已启动时点击下面的按钮。仅本次下载需要联网，不会发送论文。</p><button data-act="pull" class="btn soft">联网下载模型（约 1.8 GB）</button><div id="pullStatus" class="sub" style="margin-top:8px"></div></details>
@@ -272,14 +272,14 @@ async function toggleFloat(){
  if(pip){pip.close();return}
  if(!window.documentPictureInPicture)throw Error('此浏览器不支持画中画，请使用 Windows 桌面版或新版 Edge / Chrome');
  pip=await documentPictureInPicture.requestWindow({width:236,height:152});
- const doc=pip.document;doc.title='PaperDrop';doc.body.style='margin:0;display:grid;place-items:center;background:#f4f8ff;height:100vh;font:14px sans-serif;color:#214684;cursor:pointer';
+ const doc=pip.document;doc.title='BibblePaper';doc.body.style='margin:0;display:grid;place-items:center;background:#f4f8ff;height:100vh;font:14px sans-serif;color:#214684;cursor:pointer';
  doc.body.innerHTML=`<div style="text-align:center;pointer-events:none"><div style="width:66px;height:66px;background:linear-gradient(150deg,#def1ff,#a3c6ff);border-radius:50%;display:grid;place-items:center;margin:0 auto 10px"><img width="40" src="${$('#brand img').src}"></div>拖入 PDF</div>`;
  doc.body.onclick=()=>{window.focus();$('#pick').click()};
  doc.ondragover=e=>{e.preventDefault();doc.body.style.background='#dfebff'};
  doc.ondrop=e=>{e.preventDefault();doc.body.style.background='#f4f8ff';window.focus();enqueue(e.dataTransfer.files)};
  pip.addEventListener('pagehide',()=>{pip=null;render()},{once:true});render()
 }
-const bridge=async cmd=>{let r=await fetch('./'+cmd,{cache:'no-store',redirect:'error'});if(!r.ok)throw Error('桌面连接已关闭，请重新打开 PaperDrop');return r};
+const bridge=async cmd=>{let r=await fetch('./'+cmd,{cache:'no-store',redirect:'error'});if(!r.ok)throw Error('桌面连接已关闭，请重新打开 BibblePaper');return r};
 async function receive(){
  try{
   const res=await bridge('next');
@@ -389,6 +389,6 @@ async function start(){
  Object.assign(settings,await cache('settings')||{});saved=await cache('folder');scope=await cache('scope')||'';colorOrder=new Map(await cache(['colors',scope])||[]);
  portableReady=await detectPortable();if(native)viewerLabel=await desktop('viewer').catch(()=>'');
  if(saved&&await saved.queryPermission({mode:'readwrite'}).catch(()=>false)==='granted'){root=saved;demo=false;try{await scan(true)}catch{root=null;example()}}else example();
- if(native){document.title='PaperDrop · 桌面课题库';if(!settings.ball)await bridge('hide').catch(()=>{});receive()}
+ if(native){document.title='BibblePaper · 桌面课题库';if(!settings.ball)await bridge('hide').catch(()=>{});receive()}
 }
 guard(start);

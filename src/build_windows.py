@@ -43,7 +43,7 @@ def offline_assets(exe):
     table["LOGO"] = base64.b64encode((SRC/"logo.svg").read_bytes()).decode()
     page = re.sub(r"@@([A-Z]+)", lambda m:table[m[1]], (SRC/"base.html").read_text(encoding="utf-8"))
     notice = original[original.index("\n<!--", original.index("</html>")):]
-    (BUILD/"PaperDrop.html").write_bytes((page + notice).encode())
+    (BUILD/"BibblePaper.html").write_bytes((page + notice).encode())
     icon = binary.index(b"\x89PNG\r\n\x1a\n", finish)
     icon_end = binary.index(b"IEND\xaeB\x60\x82", icon) + 8
     (BUILD/"icon.png").write_bytes(binary[icon:icon_end])
@@ -70,12 +70,12 @@ def main():
     (BUILD/"app.ico").write_bytes(struct.pack("<HHHBBBBHHII",0,1,1,128,128,0,0,1,32,len(png),22)+png)
     (BUILD/"app.rc").write_text('1 ICON "app.ico"\n',encoding="ascii")
     (BUILD/"ui.s").write_text('.section .rdata,"dr"\n.global htmlStart,htmlEnd,iconStart,iconEnd\n'
-                             'htmlStart:\n.incbin "PaperDrop.html"\nhtmlEnd:\n.balign 4\n'
+                             'htmlStart:\n.incbin "BibblePaper.html"\nhtmlEnd:\n.balign 4\n'
                              'iconStart:\n.incbin "icon.png"\niconEnd:\n',encoding="ascii")
     run(["windres","-F","pe-x86-64","app.rc","-o","icon.o"])
     run(["gcc","-m64","-Os","-std=c11","-ffreestanding","-fno-builtin","-nostdlib",
          "-fno-stack-protector","-Wall",str(SRC/"win.c"),"ui.s","icon.o","-mwindows",
-         "-Wl,--entry,entry,--stack,4194304,--no-insert-timestamp","-s","-o","PaperDrop.exe",
+         "-Wl,--entry,entry,--stack,4194304,--no-insert-timestamp","-s","-o","BibblePaper.exe",
          "-lkernel32","-luser32","-lshell32","-lgdi32","-lbcrypt","-lws2_32","-lcomdlg32",
          "-lole32","-ladvapi32","-lgcc"])
 
