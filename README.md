@@ -4,7 +4,7 @@
 
 **[下载 Windows 版](https://github.com/Hhw03/BibblePaper/releases/download/v1.3.4/BibblePaper-1.3.4.exe)**　·　**[下载 macOS / Windows 离线网页版](https://github.com/Hhw03/BibblePaper/releases/download/v1.3.4/BibblePaper-1.3.4-Web.zip)**　·　[版本说明与校验值](https://github.com/Hhw03/BibblePaper/releases/tag/v1.3.4)
 
-![在课题总览中悬停气泡、切换论文篇数，打开课题并按作者搜索](docs/overview.gif)
+![在课题总览中悬停气泡、切换论文篇数，打开课题并按作者搜索](docs/bibblepaper-1.3.4-overview.gif)
 
 BibblePaper 原名 PaperDrop。从旧版升级时，请先退出托盘助手，把新版 EXE 放回原安装目录。新版沿用原有设置、索引、回收站和小米模型。直接打开 HTML 的老用户，可用新版页面替换原位置的 `PaperDrop.html`，保持原文件路径和浏览器配置。
 
@@ -23,14 +23,14 @@ BibblePaper 原名 PaperDrop。从旧版升级时，请先退出托盘助手，�
 
 **先看署名，再决定文件名。** 在导入窗口中可以对照页面预览与提取字段，点「查看来源」核对 PDF 文字和文件属性。选好课题后点「确认归档」，程序才会把 PDF 复制到目标文件夹。
 
-![导入示例 PDF，查看页面署名和文件属性，选择推荐课题并确认归档](docs/import.gif)
+![导入示例 PDF，查看页面署名和文件属性，选择推荐课题并确认归档](docs/bibblepaper-1.3.4-import.gif)
 
 <details>
 <summary><strong>展开动图 · 移动论文、移入回收站、恢复原文件</strong></summary>
 
 在论文行上点右键可编辑信息或更换课题。「移入回收站」把文件移到根目录的 `.PaperDrop-Trash`。从右上角打开回收站，选择恢复位置即可取回。
 
-![通过右键菜单移动论文，更换课题后移入回收站，再恢复到列表](docs/organize.gif)
+![通过右键菜单移动论文，更换课题后移入回收站，再恢复到列表](docs/bibblepaper-1.3.4-organize.gif)
 
 </details>
 
