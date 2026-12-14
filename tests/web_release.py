@@ -4,7 +4,7 @@ import sys
 import tempfile
 from threading import Thread
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 from reportlab.pdfgen import canvas
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from start import serve
@@ -34,15 +34,16 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
       .getDirectoryHandle("Research",{create:true});await dir.getDirectoryHandle("Routing",{create:true});
       window.showDirectoryPicker=async()=>dir}""")
     p.locator('[data-act="connect"]').first.click()
-    p.wait_for_function("root && !scanning")
+    expect(p.locator(".folder").filter(has_text="Routing")).to_be_visible()
     p.locator("#pick").set_input_files(pdf)
-    p.wait_for_function('!reading && document.querySelector("#author")?.value==="Mira Lin"')
-    p.locator('[data-act="raw"]').click()
+    expect(p.locator("#author")).to_have_value("Mira Lin", timeout=60_000)
+    p.locator('[data-act="raw"]').first.click()
     assert "Mira Lin" in p.locator("#sourceText").input_value()
     p.locator("#proof [data-act=close]").click()
     p.locator("#choices button").first.click()
     p.locator("#confirmFile").click()
-    p.wait_for_function("!working && all.length===1")
+    expect(p.locator("#review")).not_to_be_visible()
+    expect(p.locator(".paper")).to_have_count(1)
     assert p.evaluate("async()=>await hashOf(await all[0].handle.getFile())")==hashlib.sha256(pdf.read_bytes()).hexdigest()
     print("PASS: offline page, directory API, PDF byline, evidence panel and archived PDF content")
     browser.close()
